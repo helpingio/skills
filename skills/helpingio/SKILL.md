@@ -1,6 +1,6 @@
 ---
 name: "helpingio"
-description: "Call the helping.io API (Open Responses compatible, at https://api.helping.io/v1): create responses, stream, handle tools and errors"
+description: "Call the helping.io API (Open Responses compatible, with helping.io extensions, at https://api.helping.io/v1): create responses, stream, handle tools and errors"
 ---
 
 # helping.io API
@@ -55,8 +55,9 @@ Point the SDK's base URL at the `/v1` prefix, not at the host on its own.
 Every other path under `/v1` answers `404` in the standard error envelope,
 including `/v1/chat/completions`, which is not supported.
 
-Connecting a coding app such as Cline, Kilo or opencode, which resends the
-whole conversation, is a different base URL: https://docs.helping.io/coding-apps/.
+An app that resends the whole conversation on every request, such as a coding
+app like Cline, Kilo or opencode, uses a different base URL:
+https://docs.helping.io/gateway/stateful-vs-stateless/.
 
 ## Create a response
 
@@ -66,7 +67,7 @@ history, so it is never resent.
 
 ```json
 {
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "input": "Reply with exactly: pong"
 }
 ```
@@ -83,6 +84,7 @@ prefix. The public extension fields:
 - `helpingio:context_management`
 - `helpingio:context_omissions`
 - `helpingio:context_window`
+- `helpingio:cost`
 - `helpingio:error`
 - `helpingio:memory`
 - `helpingio:memory_id`
@@ -153,7 +155,7 @@ See `references/errors.md` for every code and what each one means.
 - `references/glossary.md` for what a platform noun means.
 - `references/examples.md` for captured requests and responses to build a
   body against.
-- `references/openapi.json` for the exact request and response shape of a
+- https://docs.helping.io/openapi/v1.json for the exact request and response shape of a
   route, or to generate a client. It is the whole `/v1` contract as OpenAPI
   3.1, the same document the reference pages are rendered from.
 

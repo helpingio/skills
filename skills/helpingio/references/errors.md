@@ -17,7 +17,7 @@ not a delay.
 | `401` | `invalid_api_key` | `invalid_request_error` | No | The Authorization header is missing, malformed, or names a key that is not usable; check the key. |
 | `402` | `payment_method_required` | `invalid_request_error` | No | The organization has no payment method on file, so no request can be served; add one in the billing settings. |
 | `403` | `access_denied` | `permission_error` | No | The key is valid but is not entitled to what the request asked for; ask your administrator. |
-| `404` | `model_not_found` | `not_found_error` | No | The model this request would run on was retired on its date and is no longer served; the message names the date and the model that replaces it, which helpingio:replacement carries when one is recorded. |
+| `404` | `model_not_found` | `not_found_error` | No | The model this request would run on is not served: no model has that id, it is switched off, or it was retired on its date. The message names the model; for a retired one it also names the date and the model that replaces it, which helpingio:replacement carries when one is recorded. |
 | `404` | `resource_not_found` | `not_found_error` | No | The path or the previous response named by this request is not available to you. |
 | `409` | `compaction_in_progress` | `invalid_request_error` | No | A compaction of this conversation is in progress: another was already running, or this one outlasted the request's wait. One that outlasted the wait keeps running and is charged for the calls it makes. If it stores a summary, the same request sent again returns that summary at no charge while no turn has been added since; if it fails, the conversation's next response reports it in helpingio:warnings. |
 | `409` | `conversation_in_progress` | `invalid_request_error` | No | This conversation has a response in progress, or one waiting on your tool output. Nothing was created; send the request again when that response ends. |
@@ -35,13 +35,13 @@ not a delay.
 | `500` | `database_error` | `api_error` | No | The request could not be completed; quote the x-request-id response header when reporting it. |
 | `500` | `internal_server_error` | `api_error` | No | The request could not be completed; quote the x-request-id response header when reporting it. |
 | `500` | `item_unreadable` | `api_error` | No | The item is stored but could not be read, so it cannot be returned. A list of items names it in helpingio:unreadable and returns the others. |
-| `502` | `provider_overloaded` | `api_error` | No | The model provider reported that it is overloaded; retry shortly. |
-| `502` | `provider_unavailable` | `api_error` | No | The model provider did not complete the request; retry shortly. |
 | `503` | `auth_unavailable` | `overloaded_error` | Yes | Your credentials could not be checked this instant, which is not a verdict on the key; retry after the Retry-After header. |
 | `503` | `database_unavailable` | `overloaded_error` | Yes | The request could not be served this instant and nothing was created; retry after the Retry-After header. |
 | `503` | `gateway_overloaded` | `overloaded_error` | Yes | The API could not accept this request and nothing was created; retry after the Retry-After header, and retrying with the same Idempotency-Key still deduplicates. |
 | `503` | `model_unavailable` | `overloaded_error` | No | The requested model cannot run right now and nothing was created; try again later or choose another model. |
-| `504` | `request_timeout` | `api_error` | No | This request's wait window ended before a result was available and no response could be read back for it; quote the x-request-id response header when reporting it. |
+| `503` | `provider_overloaded` | `overloaded_error` | No | The model provider reported that it is overloaded; retry shortly. |
+| `503` | `provider_unavailable` | `overloaded_error` | No | The model provider did not complete the request; retry shortly. |
+| `503` | `request_timeout` | `overloaded_error` | No | This request's wait window ended before a result was available and no response could be read back for it; quote the x-request-id response header when reporting it. |
 
 ## A response that fails after it starts
 

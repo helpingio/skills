@@ -41,7 +41,7 @@ POST /v1/responses
       "type": "message"
     }
   ],
-  "model": "anthropic/claude-sonnet-5"
+  "model": "anthropic/claude-sonnet-5-5"
 }
 ```
 
@@ -59,13 +59,16 @@ POST /v1/responses
     "stored_tokens": 20,
     "window_tokens": 8000
   },
+  "helpingio:cost": {
+    "credits": "0.00036"
+  },
   "id": "resp_ZXhhbXBsZS9yZXNwL2ZpcnN0LXR1cm4AAAAAAAAAAAAAAAAAAAAAAA",
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [
     {
@@ -147,13 +150,16 @@ POST /v1/responses
     "stored_tokens": 35,
     "window_tokens": 8000
   },
+  "helpingio:cost": {
+    "credits": "0.00036"
+  },
   "id": "resp_ZXhhbXBsZS9yZXNwL2NvbnRpbnVhdGlvbgAAAAAAAAAAAAAAAAAAAA",
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [
     {
@@ -224,7 +230,7 @@ POST /v1/responses
   "max_output_tokens": 1024,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [],
   "parallel_tool_calls": true,
@@ -273,13 +279,16 @@ GET /v1/responses/{response_id}
     "stored_tokens": 12,
     "window_tokens": 8000
   },
+  "helpingio:cost": {
+    "credits": "0.00036"
+  },
   "id": "resp_ZXhhbXBsZS9yZXNwL3JldHJpZXZlAAAAAAAAAAAAAAAAAAAAAAAAAA",
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [
     {
@@ -471,6 +480,50 @@ GET /v1/models
         "parallel_tool_calls",
         "text.format"
       ],
+      "id": "anthropic/claude-haiku-5-5",
+      "object": "model",
+      "owned_by": "anthropic"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1000000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format"
+      ],
+      "id": "anthropic/claude-opus-4-7",
+      "object": "model",
+      "owned_by": "anthropic"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1000000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format"
+      ],
       "id": "anthropic/claude-opus-4-8",
       "object": "model",
       "owned_by": "anthropic"
@@ -516,30 +569,6 @@ GET /v1/models
         "text.format"
       ],
       "id": "anthropic/claude-opus-5-5",
-      "object": "model",
-      "owned_by": "anthropic"
-    },
-    {
-      "created": 1767225600,
-      "helpingio:context_window": 200000,
-      "helpingio:pricing": {
-        "current": {
-          "cache_read_tokens": "3",
-          "cache_write_5m_tokens": "3",
-          "input_tokens": "3",
-          "output_tokens": "3"
-        },
-        "scheduled": [],
-        "tiers": [],
-        "unit": "credits_per_million_tokens"
-      },
-      "helpingio:supported_parameters": [
-        "temperature",
-        "top_p",
-        "parallel_tool_calls",
-        "text.format"
-      ],
-      "id": "anthropic/claude-sonnet-4-5-20250929",
       "object": "model",
       "owned_by": "anthropic"
     },
@@ -630,7 +659,7 @@ GET /v1/models
         "frequency_penalty",
         "text.format"
       ],
-      "id": "google/gemini-2.5-flash-lite",
+      "id": "google/gemini-3.1-flash-lite",
       "object": "model",
       "owned_by": "google"
     },
@@ -655,7 +684,7 @@ GET /v1/models
         "frequency_penalty",
         "text.format"
       ],
-      "id": "google/gemini-3.1-flash-lite",
+      "id": "google/gemini-3.1-pro-preview",
       "object": "model",
       "owned_by": "google"
     },
@@ -811,6 +840,81 @@ GET /v1/models
     },
     {
       "created": 1767225600,
+      "helpingio:context_window": 1048576,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "temperature",
+        "top_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "text.format"
+      ],
+      "id": "google/gemini-4-carbon",
+      "object": "model",
+      "owned_by": "google"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1048576,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "temperature",
+        "top_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "text.format"
+      ],
+      "id": "google/gemini-4-hydrogen",
+      "object": "model",
+      "owned_by": "google"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1048576,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "temperature",
+        "top_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "text.format"
+      ],
+      "id": "google/gemini-4-neon",
+      "object": "model",
+      "owned_by": "google"
+    },
+    {
+      "created": 1767225600,
       "helpingio:context_window": 1047576,
       "helpingio:pricing": {
         "current": {
@@ -953,6 +1057,29 @@ GET /v1/models
     },
     {
       "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.4",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
       "helpingio:context_window": 400000,
       "helpingio:pricing": {
         "current": {
@@ -996,6 +1123,305 @@ GET /v1/models
       "id": "openai/gpt-5.4-nano",
       "object": "model",
       "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.4-pro",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.5",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.5-pro",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.6-luna",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.6-sol",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-5.6-terra",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6-astra",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6-luna",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6-sol",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6.1-sol",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6.1-terra",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6.2-astra",
+      "object": "model",
+      "owned_by": "openai"
+    },
+    {
+      "created": 1767225600,
+      "helpingio:context_window": 1050000,
+      "helpingio:pricing": {
+        "current": {
+          "cache_read_tokens": "3",
+          "cache_write_5m_tokens": "3",
+          "input_tokens": "3",
+          "output_tokens": "3"
+        },
+        "scheduled": [],
+        "tiers": [],
+        "unit": "credits_per_million_tokens"
+      },
+      "helpingio:supported_parameters": [
+        "parallel_tool_calls",
+        "text.format",
+        "text.verbosity"
+      ],
+      "id": "openai/gpt-6.2-sol",
+      "object": "model",
+      "owned_by": "openai"
     }
   ],
   "object": "list"
@@ -1019,7 +1445,7 @@ POST /v1/responses
       "type": "message"
     }
   ],
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "tools": [
     {
       "description": "Get the current weather for a location",
@@ -1056,13 +1482,16 @@ POST /v1/responses
     "stored_tokens": 22,
     "window_tokens": 8000
   },
+  "helpingio:cost": {
+    "credits": "0.00036"
+  },
   "id": "resp_ZXhhbXBsZS9mYy90b29sLWNhbGwAAAAAAAAAAAAAAAAAAAAAAAAAAA",
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [
     {
@@ -1159,7 +1588,7 @@ POST /v1/responses
       "type": "function_call_output"
     }
   ],
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "previous_response_id": "resp_ZXhhbXBsZS9mYy90b29sLWNhbGwAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 }
 ```
@@ -1178,13 +1607,16 @@ POST /v1/responses
     "stored_tokens": 35,
     "window_tokens": 8000
   },
+  "helpingio:cost": {
+    "credits": "0.00072"
+  },
   "id": "resp_ZXhhbXBsZS9mYy90b29sLW91dHB1dC1jb250aW51YXRpb24AAAAAAA",
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
   "max_tool_calls": null,
   "metadata": null,
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "object": "response",
   "output": [
     {
@@ -1254,7 +1686,7 @@ POST /v1/responses
       "type": "message"
     }
   ],
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "stream": true
 }
 ```
@@ -1292,7 +1724,7 @@ POST /v1/responses
       "type": "message"
     }
   ],
-  "model": "anthropic/claude-sonnet-5",
+  "model": "anthropic/claude-sonnet-5-5",
   "stream": true
 }
 ```
@@ -1312,13 +1744,16 @@ POST /v1/responses
       "stored_tokens": 16,
       "window_tokens": 8000
     },
+    "helpingio:cost": {
+      "credits": "0.00036"
+    },
     "id": "resp_ZXhhbXBsZS9zdC9zdHJlYW0tdGVybWluYWwAAAAAAAAAAAAAAAAAAA",
     "incomplete_details": null,
     "instructions": null,
     "max_output_tokens": null,
     "max_tool_calls": null,
     "metadata": null,
-    "model": "anthropic/claude-sonnet-5",
+    "model": "anthropic/claude-sonnet-5-5",
     "object": "response",
     "output": [
       {
@@ -1390,7 +1825,7 @@ POST /v1/chat/completions
       "role": "user"
     }
   ],
-  "model": "anthropic/claude-sonnet-5"
+  "model": "anthropic/claude-sonnet-5-5"
 }
 ```
 

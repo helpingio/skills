@@ -9,7 +9,7 @@ names that appear in the documentation and on the wire.
 - **API key**: A secret that starts with sk_ and identifies your organization to the API. Shown once when created; rotate the key if it is lost.
 - **credits**: Prepaid balance that requests are billed against at the real cost of the model calls they make.
 - **plan**: What an organization pays each month to use helping.io. Requests also need credits, which are bought separately from the plan.
-- **Model**: A language model you can select, named provider/model, for example anthropic/claude-sonnet-5.
+- **Model**: A language model you can select, named provider/model, for example anthropic/claude-sonnet-5-5.
 - **provider**: The company whose model serves a request; the first half of a model id.
 - **Tools your API calls declare**: Function tools sent in a request's tools array, executed by your code when the model calls them.
 - **Reasoning**: How much thinking a model does before answering; the available settings depend on the model.
@@ -38,6 +38,9 @@ names that appear in the documentation and on the wire.
 - **listed**: On a model of GET /models, whether it is one of its family's listed models: the current one and the three before it. Unlisted models are still served by id.
 - **context_window**: On a model of GET /models, its context window in tokens; null when there is no figure for it.
 - **max_output_tokens**: On a model of GET /models, the most output tokens one response may hold; null when there is no figure for it.
+- **reasoning_efforts**: On a model of GET /models, the reasoning efforts it takes at the address for coding apps, lowest first; none alone for a model that does not reason.
+- **input_types**: On a model of GET /models, what it reads in a request: text, then the MIME type of each image and file type it takes.
+- **structured_output**: On a model of GET /models, whether it can answer in a JSON schema the caller gives.
 - **available_until**: On a model of GET /models, when it stops being served. Absent when no end is scheduled.
 - **pricing**: On a model of GET /models, its list price in credits per million tokens, as entries; null when the price cannot be stated exactly.
 - **entries**: In the list price of GET /models, every price in force now or scheduled. Among the entries in force at a moment, the one whose conditions all match and that has the most conditions applies.
@@ -58,7 +61,8 @@ names that appear in the documentation and on the wire.
 - **output_tokens**: Priced meter: output tokens, reasoning included.
 - **helpingio:tool_calls_dropped**: Response field: on a response that runs under a max_tool_calls (sent with the request that started the turn), how many tool calls were cut, which were neither returned nor run. Absent when nothing was cut.
 - **helpingio:context_omissions**: Response field: what the model did not read of this response's input, a list keyed by reason. A tool_output_bounded line, one per tool result the model read only the first part of, carries a type, an id and an estimate of input_tokens. A compaction line, on the response that first loads a summary, carries the number of items the summary covers, an estimate of input_tokens and the compaction_id. Absent when nothing was left out.
-- **helpingio:usage**: Error field: on the 502 a non-streaming request answers when the model provider failed partway through its reply, the usage that reply was billed, in the shape of a response's usage. Absent when nothing was billed.
+- **helpingio:usage**: Error field: on the 503 a non-streaming request answers when the model provider failed partway through its reply, the usage that reply was billed, in the shape of a response's usage. Absent when nothing was billed.
+- **helpingio:cost**: Field on every finished response: what the response cost your organization, at your organization's own prices, as an object whose credits key holds the amount in credits as a decimal string. On a conversation it is the running total of the exchange, as usage is. Also beside helpingio:usage on the error bodies that carry it. Absent while a response is still running.
 - **helpingio:replacement**: Error field: on the 404 model_not_found a request for a retired model answers, the id of the model that replaces it. Absent when no replacement is named.
 - **helpingio:warnings**: Response field: a list of the request fields the response accepted and did not apply (type unsupported) or applied in place of another (type compatibility), and of the conversation's automatic compaction attempts that declined or failed since the last response reported one (type other, with param helpingio:context_management and a reason), each with its param and a message. Absent when there is nothing to report.
 - **item_unreadable**: Error code for an item that is stored but could not be read.

@@ -14,6 +14,7 @@ organization and arrive on every allowed response in the
 | `idempotency_window_hours` | 24 hours | How long an Idempotency-Key is remembered. After it, the key may be used again for a new request. |
 | `keepalive_interval_secs` | 15 seconds | How often a stream sends a keep-alive comment while there is nothing else to send. |
 | `max_output_tokens_min` | 16 tokens | The smallest value max_output_tokens accepts. |
+| `media_request_max_bytes` | 20000000 bytes | The largest request body that carries images or files inline. A larger request is refused with a 413. |
 | `memory_id_max_chars` | 256 characters | The longest a helpingio:memory_id may be. |
 | `metadata_max_key_chars` | 64 characters | The longest a metadata key may be. |
 | `metadata_max_pairs` | 16 pairs | The most key-value pairs metadata may carry. |
